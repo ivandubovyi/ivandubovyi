@@ -206,12 +206,13 @@
     text-transform: uppercase;
     pointer-events: none;
     z-index: 3;
+    transition: opacity .2s ease;
   }
-  .tag-now   { left: 14px;  background: var(--chs-red); color: #ffffff; }
-  .tag-after { right: 14px; background: #ffffff; color: var(--chs-blue); }
+  .tag-now   { right: 14px; background: var(--chs-red); color: #ffffff; }
+  .tag-after { left: 14px;  background: #ffffff; color: var(--chs-blue); }
 
-  /* the opened-up yard shows from the handle to the right edge */
-  .after-layer { clip-path: inset(0 0 0 var(--pos, 50%)); }
+  /* dragging right wipes the opened-up yard in from the left edge */
+  .after-layer { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
   .handle {
     position: absolute;
     top: 0; bottom: 0;
@@ -512,7 +513,7 @@
            itself on once that file loads -->
       <img class="after-layer" id="afterImg" width="864" height="1152" hidden alt="" decoding="async">
       <span class="tag tag-after" id="afterTag" hidden>Opened up</span>
-      <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="78"
+      <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="18"
              aria-label="Slide between the yard today and the yard opened up" hidden>
       <span class="handle" id="compareHandle" hidden></span>
     </div>

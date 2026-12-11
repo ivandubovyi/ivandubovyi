@@ -21,13 +21,20 @@
         const range = el('compareRange');
         if (!frame || !after || !range) return;
 
-        const set = (v) => frame.style.setProperty('--pos', v + '%');
+        const tagAfter = el('afterTag');
+        const tagNow = frame.querySelector('.tag-now, .yard-tag-now');
+        const set = (v) => {
+            frame.style.setProperty('--pos', v + '%');
+            // each label shows only while its photo has room for it
+            if (tagAfter) tagAfter.style.opacity = v >= 35 ? '1' : '0';
+            if (tagNow) tagNow.style.opacity = v <= 65 ? '1' : '0';
+        };
         const probe = new Image();
         probe.onload = function () {
             after.src = probe.src;
             after.alt = 'The same yard opened up: students at picnic tables under umbrellas, on benches and along a stone path';
             [after, range, el('afterTag'), el('compareHandle')].forEach((n) => { n.hidden = false; });
-            el('photoCaption').textContent = 'Drag to see the yard today and the yard we want.';
+            el('photoCaption').textContent = 'Drag right to see the yard opened up, left to see it today.';
             set(range.value);
         };
         probe.src = after.dataset.src || 'after.webp';

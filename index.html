@@ -2555,10 +2555,11 @@
         #yard .yard-tag {
             position: absolute; top: 12px; z-index: 3; padding: 7px 10px 6px; border-radius: 999px;
             font: 800 0.68rem/1 var(--slab); letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none;
+            transition: opacity .2s ease;
         }
-        #yard .yard-tag-now { left: 12px; background: var(--chs-red); color: #ffffff; }
-        #yard .yard-tag-after { right: 12px; background: #ffffff; color: var(--chs-blue); }
-        #yard .after-layer { clip-path: inset(0 0 0 var(--pos, 50%)); }
+        #yard .yard-tag-now { right: 12px; background: var(--chs-red); color: #ffffff; }
+        #yard .yard-tag-after { left: 12px; background: #ffffff; color: var(--chs-blue); }
+        #yard .after-layer { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
         #yard .yard-handle {
             position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); z-index: 2; width: 4px; margin-left: -2px;
             background: #ffffff; box-shadow: 0 0 12px rgba(0, 0, 0, 0.35); pointer-events: none;
@@ -2968,7 +2969,7 @@
                             <span class="yard-tag yard-tag-now">Today</span>
                             <img class="after-layer" id="afterImg" data-src="yard/after.webp" width="864" height="1152" hidden alt="" decoding="async">
                             <span class="yard-tag yard-tag-after" id="afterTag" hidden>Opened up</span>
-                            <input class="yard-range" id="compareRange" type="range" min="0" max="100" value="78"
+                            <input class="yard-range" id="compareRange" type="range" min="0" max="100" value="18"
                                    aria-label="Slide between the yard today and the yard opened up" hidden>
                             <span class="yard-handle" id="compareHandle" hidden></span>
                         </div>

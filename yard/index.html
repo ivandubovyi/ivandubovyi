@@ -24,7 +24,7 @@
 
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../campaign/roboto-slab-800-caps.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230050a8'/%3E%3Ccircle cx='32' cy='27' r='8' fill='%23cc0000'/%3E%3Cpath d='M12 46h40' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230050a8'/%3E%3Cpath d='M14 46c6-14 30-14 36 0' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23cc0000'/%3E%3C/svg%3E">
 
 <script>document.documentElement.classList.add('js');</script>
 
@@ -109,14 +109,23 @@
   }
 
   /* ── the pitch ── */
-  /* the yard mark: a red sun over an open lawn */
+  /* the Christiana logo on a small flat tile: its lettering is school blue,
+     so it needs white behind it to show on this page */
   .mark {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
     margin-bottom: clamp(28px, 4vw, 40px);
   }
-  .mark svg { flex: 0 0 auto; width: 34px; height: 34px; }
+  .mark img {
+    flex: 0 0 auto;
+    height: 40px;
+    width: auto;
+    box-sizing: content-box;
+    padding: 5px 7px;
+    background: #ffffff;
+    border-radius: 10px;
+  }
   .mark-name { display: block; font: 800 0.95rem/1 var(--slab); letter-spacing: 0.14em; }
   .mark-sub { display: block; margin-top: 5px; font-size: 0.8rem; line-height: 1; color: rgba(255, 255, 255, 0.65); }
   .kicker {
@@ -461,7 +470,7 @@
 <main class="wrap">
   <header class="head">
     <div class="mark">
-      <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17" cy="13" r="6" fill="#cc0000"/><path d="M4 26h26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>
+      <img src="../campaign/christiana-logo.webp" width="243" height="200" alt="" decoding="async">
       <span><span class="mark-name">CHRISTIANA HIGH SCHOOL</span><span class="mark-sub">A student petition</span></span>
     </div>
     <h1>Open the yard</h1>

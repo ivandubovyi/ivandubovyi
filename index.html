@@ -2233,7 +2233,7 @@
            help. The count starts at a real zero.
            ═══════════════════════════════════════════════════════════════ */
 
-        #petition {
+        #yard {
             --slab: 'Christiana Slab', 'Roboto Slab', Rockwell, Georgia, serif;
             --chs-blue:      #0050a8;
             --chs-red:       #cc0000;
@@ -2243,10 +2243,10 @@
             --sheet-dim:  #4a5a72;
             --sheet-rule: #d5dde8;
         }
-        #petition .container { max-width: 1120px; }
+        #yard .container { max-width: 1120px; }
         /* the views below are switched with the hidden attribute, which any
            display rule would otherwise beat */
-        #petition [hidden] { display: none !important; }
+        #yard [hidden] { display: none !important; }
 
         /* Signing talks to the backend from javascript. With it switched off
            the form would post to the page itself and put a real name in the
@@ -2255,7 +2255,7 @@
         #petitionForm { display: none; }
         html.js #petitionForm { display: block; }
         html.js .petition-nojs { display: none; }
-        #petition .petition-nojs-note {
+        #yard .petition-nojs-note {
             margin: clamp(22px, 3vw, 30px) 0 0;
             font-size: 1rem;
             line-height: 1.6;
@@ -2273,14 +2273,14 @@
             .petition-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
         }
 
-        #petition h2 {
+        #yard h2 {
             margin: 0 0 0.8rem;
             font: 800 clamp(2.8rem, 9vw, 5rem)/0.92 var(--slab);
             letter-spacing: -0.01em;
             text-transform: uppercase;
             color: var(--head);
         }
-        #petition .petition-intro {
+        #yard .petition-intro {
             max-width: 30rem;
             margin: 0;
             font-size: clamp(1rem, 2.2vw, 1.15rem);
@@ -2301,7 +2301,7 @@
             font-variant-numeric: tabular-nums;
             color: #cc0000;
         }
-        #petition .petition-count span {
+        #yard .petition-count span {
             font: 800 clamp(0.85rem, 1.8vw, 1rem)/1.2 var(--slab);
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -2334,7 +2334,7 @@
         }
         .petition-sheet-body { padding: clamp(22px, 3.4vw, 36px); }
 
-        #petition .petition-statement {
+        #yard .petition-statement {
             margin: 0;
             font-size: clamp(1.12rem, 2.3vw, 1.4rem);
             font-weight: 500;
@@ -2400,7 +2400,7 @@
             height: 1px;
             overflow: hidden;
         }
-        #petition .petition-error {
+        #yard .petition-error {
             margin: 12px 0 0;
             font-size: 0.95rem;
             font-weight: 600;
@@ -2408,7 +2408,7 @@
             color: #b00000;
         }
 
-        #petition button {
+        #yard button {
             font-family: var(--font-head);
             cursor: pointer;
         }
@@ -2426,13 +2426,13 @@
             cursor: default;
             transform: none;
         }
-        #petition .petition-submit:focus-visible,
-        #petition .petition-share:focus-visible {
+        #yard .petition-submit:focus-visible,
+        #yard .petition-share:focus-visible {
             outline: 3px solid var(--chs-blue);
             outline-offset: 3px;
         }
 
-        #petition .petition-fine {
+        #yard .petition-fine {
             display: flex;
             gap: 9px;
             margin: clamp(16px, 2.4vw, 20px) 0 0;
@@ -2469,7 +2469,7 @@
         .petition-tick .tick-edge { stroke: var(--sheet); stroke-width: 12; }
         .petition-tick .tick { stroke: var(--chs-red); stroke-width: 6.5; }
 
-        #petition .petition-sheet h3 {
+        #yard .petition-sheet h3 {
             margin: 0 0 0.5rem;
             font: 800 clamp(1.9rem, 5vw, 2.6rem)/1 var(--slab);
             letter-spacing: 0;
@@ -2477,7 +2477,7 @@
             color: var(--sheet-ink);
             outline: none;
         }
-        #petition .petition-note {
+        #yard .petition-note {
             margin: 0;
             font-size: clamp(1rem, 2.1vw, 1.12rem);
             line-height: 1.55;
@@ -2527,6 +2527,70 @@
 
         /* the campaign colour tokens live on #home.campaign, so this section
            needs its own copy; without it the red button loses its fill */
+        /* ── Open the Yard: the home-page copy of /yard ──
+           The same form and slider as ivandubovyi.com/yard, driven by the
+           same yard/yard.js, so the two pages share one set of rules. */
+        #yardForm { display: none; }
+        html.js #yardForm { display: block; }
+        #yard .yard-asks { list-style: none; margin: clamp(18px, 3vw, 24px) 0 0; padding: 0; display: grid; gap: 10px; }
+        #yard .yard-asks li {
+            display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px;
+            margin: 0; font-size: 1rem; line-height: 1.5; color: var(--fg-dim);
+        }
+        #yard .yard-asks li::before {
+            content: ''; width: 10px; height: 10px; margin: 8px 0 0 5px; border-radius: 50%;
+            background: var(--chs-red); box-shadow: 0 0 0 4px rgba(204, 0, 0, 0.2);
+        }
+        #yard .yard-asks strong { color: var(--head); font-weight: 700; }
+        #yard .yard-photo { margin: clamp(22px, 3vw, 28px) 0 0; }
+        #yard .yard-frame {
+            position: relative; overflow: hidden; width: min(100%, 420px); aspect-ratio: 3 / 4;
+            border-radius: 16px; border: 5px solid #ffffff; background: var(--chs-blue);
+            box-shadow: 0 24px 50px rgba(0, 20, 55, 0.35); touch-action: pan-y;
+        }
+        #yard .yard-frame img {
+            position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+            object-fit: cover; border-radius: 0; user-select: none; -webkit-user-drag: none;
+        }
+        #yard .yard-tag {
+            position: absolute; top: 12px; z-index: 3; padding: 7px 10px 6px; border-radius: 999px;
+            font: 800 0.68rem/1 var(--slab); letter-spacing: 0.14em; text-transform: uppercase; pointer-events: none;
+        }
+        #yard .yard-tag-now { left: 12px; background: var(--chs-red); color: #ffffff; }
+        #yard .yard-tag-after { right: 12px; background: #ffffff; color: var(--chs-blue); }
+        #yard .after-layer { clip-path: inset(0 0 0 var(--pos, 50%)); }
+        #yard .yard-handle {
+            position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); z-index: 2; width: 4px; margin-left: -2px;
+            background: #ffffff; box-shadow: 0 0 12px rgba(0, 0, 0, 0.35); pointer-events: none;
+        }
+        #yard .yard-handle::after {
+            content: ''; position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; margin: -21px 0 0 -21px;
+            border-radius: 50%;
+            background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l-5 6 5 6M15 6l5 6-5 6' fill='none' stroke='%230050a8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+        }
+        #yard .yard-range { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+        #yard .yard-range:focus-visible ~ .yard-handle::after { outline: 3px solid #8fd14f; outline-offset: 3px; }
+        #yard .yard-photo figcaption { margin-top: 10px; font-size: 0.9rem; color: var(--fg-dim); }
+        #yard .yard-roles { margin: clamp(20px, 3vw, 24px) 0 0; padding: 0; border: 0; min-width: 0; }
+        #yard .yard-roles legend {
+            margin-bottom: 10px; padding: 0; font: 800 0.72rem/1 var(--slab);
+            letter-spacing: 0.14em; text-transform: uppercase; color: var(--sheet-dim);
+        }
+        #yard .yard-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+        #yard .yard-pills label { position: relative; margin: 0; }
+        #yard .yard-pills input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+        #yard .yard-pills span {
+            display: inline-flex; align-items: center; min-height: 42px; padding: 9px 16px; border-radius: 999px;
+            border: 1.5px solid var(--sheet-rule); font-size: 0.95rem; font-weight: 600; color: var(--sheet-ink);
+            cursor: pointer; transition: background .15s ease, border-color .15s ease, color .15s ease;
+        }
+        #yard .yard-pills label:hover span { border-color: var(--chs-blue); }
+        #yard .yard-pills input:checked + span { background: var(--chs-blue); border-color: var(--chs-blue); color: #ffffff; }
+        #yard .yard-pills input:focus-visible + span { outline: 3px solid var(--chs-blue); outline-offset: 2px; }
+        #yard .yard-roles.has-error .yard-pills span { border-color: var(--chs-red); }
+        @media (min-width: 900px) { #yard .petition-grid { align-items: start; } }
+
         #why-me {
             --slab: 'Christiana Slab', 'Roboto Slab', Rockwell, Georgia, serif;
             --chs-red:       #cc0000;
@@ -2809,6 +2873,7 @@
             <div class="nav-pills">
                 <ul>
                     <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#yard" class="nav-link">Open the Yard</a></li>
                                                             <li><a href="#coding" class="nav-link">Coding</a></li>
                     <li><a href="#portfolio" class="nav-link">Work</a></li>
                     <li><a href="/calendar/" class="nav-link">Calendar</a></li>
@@ -2860,7 +2925,7 @@
 
             <div class="campaign-actions">
                 <a href="#portfolio" class="pill campaign-pill-red">See what I&rsquo;ve built <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-                <a href="#story" class="pill campaign-pill-ghost">Read my story <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+                <a href="#yard" class="pill campaign-pill-ghost">Sign the yard petition <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
                 <p class="campaign-reach">Reach me: <a href="mailto:info@ivandubovyi.com">info@ivandubovyi.com</a></p>
             </div>
 
@@ -2877,6 +2942,115 @@
                          sizes="(max-width: 640px) 265px, (max-width: 1199px) 360px, 430px"
                          width="680" height="680" alt="Ivan working on Somba at his laptop" decoding="async">
                 </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- Open the Yard: the same petition as ivandubovyi.com/yard, driven by yard/yard.js -->
+    <section id="yard">
+        <div class="container">
+            <div class="petition-grid">
+                <div class="petition-lead">
+                    <span class="kicker reveal">A student petition</span>
+                    <h2 class="reveal">Open the yard</h2>
+                    <p class="petition-intro reveal">Christiana High School has a yard with grass, trees, shade and a covered patio, and right now it stays locked and empty all day. A few of us students are asking the school to open it.</p>
+
+                    <ul class="yard-asks reveal">
+                        <li><span><strong>After school.</strong> Spring tutoring on Mondays and Wednesdays, and after-school clubs.</span></li>
+                        <li><span><strong>Lunch.</strong> A place to read, study or finish a project outside.</span></li>
+                        <li><span><strong>School events.</strong> Club fairs, celebrations and spirit days.</span></li>
+                    </ul>
+
+                    <figure class="yard-photo reveal">
+                        <div class="yard-frame" id="compare">
+                            <img src="yard/before.webp" width="864" height="1152" loading="lazy" decoding="async"
+                                 alt="The Christiana High School yard today: an empty lawn with bare trees, a pine and a covered patio, closed to students">
+                            <span class="yard-tag yard-tag-now">Today</span>
+                            <img class="after-layer" id="afterImg" data-src="yard/after.webp" width="864" height="1152" hidden alt="" decoding="async">
+                            <span class="yard-tag yard-tag-after" id="afterTag" hidden>Opened up</span>
+                            <input class="yard-range" id="compareRange" type="range" min="0" max="100" value="22"
+                                   aria-label="Slide between the yard today and the yard opened up" hidden>
+                            <span class="yard-handle" id="compareHandle" hidden></span>
+                        </div>
+                        <figcaption id="photoCaption">The yard at Christiana High School, December 2026.</figcaption>
+                    </figure>
+
+                    <p class="petition-count reveal" id="yardCount" hidden>
+                        <strong id="yardCountNum">0</strong>
+                        <span id="yardCountLabel">signatures so far</span>
+                    </p>
+                </div>
+
+                <div class="petition-sheet reveal">
+                    <div class="petition-sheet-head" aria-hidden="true">
+                        <span>Open the yard</span>
+                        <span>Christiana High School</span>
+                    </div>
+                    <div class="petition-sheet-body">
+                        <div class="petition-nojs">
+                            <p class="petition-statement">I support opening the <strong>Christiana High School yard</strong> to students after school, during lunch and for school events.</p>
+                            <p class="petition-nojs-note">Signing runs on JavaScript. Switch it on and refresh to add your name, or sign at <a href="/yard">ivandubovyi.com/yard</a>.</p>
+                        </div>
+
+                        <form id="yardForm" novalidate>
+                            <p class="petition-statement">I support opening the <strong>Christiana High School yard</strong> to students after school, during lunch and for school events.</p>
+
+                            <fieldset class="yard-roles" id="yardRoles">
+                                <legend>I am a</legend>
+                                <div class="yard-pills">
+                                    <label><input type="radio" name="role" value="student"><span>Student</span></label>
+                                    <label><input type="radio" name="role" value="staff"><span>Teacher or staff</span></label>
+                                    <label><input type="radio" name="role" value="parent"><span>Parent</span></label>
+                                    <label><input type="radio" name="role" value="alum"><span>Alum</span></label>
+                                    <label><input type="radio" name="role" value="community"><span>Community</span></label>
+                                </div>
+                            </fieldset>
+
+                            <div class="petition-line" id="yardLine">
+                                <span class="petition-x" aria-hidden="true">X</span>
+                                <input id="yardName" name="name" type="text" maxlength="60"
+                                       autocomplete="name" autocapitalize="words" spellcheck="false"
+                                       enterkeyhint="done" required
+                                       aria-describedby="yardCaption yardFine"
+                                       placeholder="First and last name">
+                            </div>
+                            <label class="petition-caption" for="yardName" id="yardCaption">Sign here</label>
+
+                            <div class="petition-trap" aria-hidden="true">
+                                <label for="yardWebsite">Website</label>
+                                <input id="yardWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+                            </div>
+
+                            <p class="petition-error" id="yardError" role="alert" hidden></p>
+
+                            <button type="submit" class="pill campaign-pill-red petition-submit" id="yardSubmit">
+                                <span id="yardSubmitText">Sign the petition</span>
+                                <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                            </button>
+
+                            <p class="petition-fine" id="yardFine">
+                                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5.5c0 4-2.9 7.7-7 8.9-4.1-1.2-7-4.9-7-8.9V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                                <span>We save your name, who you are and the date, and that&rsquo;s all. The list goes to the school with the petition. Names stay off this page.</span>
+                            </p>
+                        </form>
+
+                        <div id="yardDone" hidden>
+                            <svg class="petition-tick" viewBox="0 0 56 48" aria-hidden="true" focusable="false">
+                                <rect class="box" x="2" y="12" width="34" height="34" rx="4"/>
+                                <path class="tick-edge" d="M9 29 19 39 50 6"/>
+                                <path class="tick" d="M9 29 19 39 50 6"/>
+                            </svg>
+                            <h3 id="yardDoneTitle" tabindex="-1">Signed</h3>
+                            <p class="petition-note">Thank you. Every name makes the case stronger. Send this to one friend and it counts twice.</p>
+                            <div class="petition-done-actions">
+                                <button type="button" class="pill petition-share" id="yardShare">
+                                    <span id="yardShareText">Send it to a friend</span>
+                                    <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -3350,5 +3524,7 @@ document.addEventListener('DOMContentLoaded', function () {
 });
     </script>
 
+    <script src="calendar/config.js"></script>
+    <script src="yard/yard.js"></script>
 </body>
 </html>

@@ -24,7 +24,7 @@
 
 <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../campaign/roboto-slab-800-caps.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230050a8'/%3E%3Cpath d='M14 46c6-14 30-14 36 0' fill='none' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23cc0000'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230050a8'/%3E%3Ccircle cx='32' cy='27' r='8' fill='%23cc0000'/%3E%3Cpath d='M12 46h40' stroke='%23ffffff' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 
 <script>document.documentElement.classList.add('js');</script>
 
@@ -80,15 +80,6 @@
   button, input { font-family: inherit; }
   img { display: block; }
 
-  /* the varsity stripe, along the bottom */
-  body::after {
-    content: '';
-    position: fixed;
-    left: 0; right: 0; bottom: 0;
-    height: 14px;
-    background: linear-gradient(#ffffff 0 4px, var(--chs-red) 4px 100%);
-    z-index: 5;
-  }
 
   /* Phones: heading, photo, the three asks, then the sheet.
      From 900px: photo on the left, everything else on the right. */
@@ -118,16 +109,16 @@
   }
 
   /* ── the pitch ── */
-  .crest {
-    height: clamp(44px, 11vw, 56px);
-    width: auto;
-    box-sizing: content-box;
-    padding: 6px 9px;
-    margin-bottom: clamp(16px, 2.6vw, 22px);
-    background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 12px 28px rgba(0, 24, 64, 0.28);
+  /* the yard mark: a red sun over an open lawn */
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: clamp(28px, 4vw, 40px);
   }
+  .mark svg { flex: 0 0 auto; width: 34px; height: 34px; }
+  .mark-name { display: block; font: 800 0.95rem/1 var(--slab); letter-spacing: 0.14em; }
+  .mark-sub { display: block; margin-top: 5px; font-size: 0.8rem; line-height: 1; color: rgba(255, 255, 255, 0.65); }
   .kicker {
     display: block;
     margin-bottom: 0.7rem;
@@ -138,11 +129,10 @@
   }
   h1 {
     margin: 0 0 0.9rem;
-    font: 800 clamp(3rem, 11vw, 5.4rem)/0.9 var(--slab);
+    font: 800 clamp(2.6rem, 9vw, 4.4rem)/0.92 var(--slab);
     letter-spacing: -0.01em;
     text-transform: uppercase;
   }
-  h1 .hl { color: var(--grass); }
   .lede {
     max-width: 34rem;
     font-size: clamp(1.02rem, 2.2vw, 1.18rem);
@@ -176,10 +166,8 @@
   .photo-frame {
     position: relative;
     overflow: hidden;
-    border-radius: 18px;
-    border: 6px solid #ffffff;
+    border-radius: 14px;
     background: var(--chs-blue-ink);
-    box-shadow: 0 30px 70px rgba(0, 20, 55, 0.42);
     aspect-ratio: 3 / 4;
     max-height: 80svh;
     margin: 0 auto;
@@ -199,9 +187,9 @@
   .tag {
     position: absolute;
     top: 14px;
-    padding: 7px 11px 6px;
-    border-radius: 999px;
-    font: 800 0.72rem/1 var(--slab);
+    padding: 6px 9px 5px;
+    border-radius: 6px;
+    font: 800 0.66rem/1 var(--slab);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     pointer-events: none;
@@ -217,10 +205,9 @@
     position: absolute;
     top: 0; bottom: 0;
     left: var(--pos, 50%);
-    width: 4px;
-    margin-left: -2px;
+    width: 2px;
+    margin-left: -1px;
     background: #ffffff;
-    box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
     pointer-events: none;
     z-index: 2;
   }
@@ -228,11 +215,11 @@
     content: '';
     position: absolute;
     top: 50%; left: 50%;
-    width: 44px; height: 44px;
-    margin: -22px 0 0 -22px;
+    width: 40px; height: 40px;
+    margin: -20px 0 0 -20px;
     border-radius: 50%;
-    background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l-5 6 5 6M15 6l5 6-5 6' fill='none' stroke='%230050a8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 24px no-repeat;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+    background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l-5 6 5 6M15 6l5 6-5 6' fill='none' stroke='%230050a8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 22px no-repeat;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   }
   /* the slider itself: an invisible range input over the whole photo, so
      keyboards and screen readers get it for free */
@@ -251,7 +238,7 @@
     margin-top: 12px;
     text-align: center;
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(255, 255, 255, 0.6);
   }
 
   /* ── what we are asking for ── */
@@ -262,42 +249,28 @@
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.75);
   }
-  .ask-list { list-style: none; display: grid; gap: 10px; }
+  .ask-list { list-style: none; }
   .ask-list li {
     display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
+    grid-template-columns: 20px minmax(0, 1fr);
     gap: 14px;
     align-items: start;
-    padding: 14px 16px;
-    border-radius: 14px;
-    background: rgba(255, 255, 255, 0.09);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 14px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
   }
-  .ask-list svg { width: 42px; height: 42px; padding: 9px; border-radius: 12px; background: #ffffff; color: var(--chs-blue); }
+  .ask-list li:last-child { border-bottom: 1px solid rgba(255, 255, 255, 0.16); }
+  .ask-list svg { width: 20px; height: 20px; margin-top: 2px; color: rgba(255, 255, 255, 0.7); }
   .ask-list strong { display: block; font-size: 1.04rem; line-height: 1.3; }
-  .ask-list span { display: block; margin-top: 2px; font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.82); }
-  .asks-note { margin-top: 12px; font-size: 0.92rem; color: rgba(255, 255, 255, 0.78); }
+  .ask-list span { display: block; margin-top: 2px; font-size: 0.95rem; line-height: 1.5; color: rgba(255, 255, 255, 0.72); }
+  .asks-note { margin-top: 14px; font-size: 0.92rem; color: rgba(255, 255, 255, 0.65); }
 
   /* ── the sheet ── */
   .sheet {
-    border-radius: 18px;
+    border-radius: 14px;
     overflow: hidden;
     background: var(--sheet);
     color: var(--sheet-ink);
-    box-shadow: 0 30px 70px rgba(0, 20, 55, 0.42);
     scroll-margin-top: 20px;
-  }
-  .sheet-head {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px clamp(20px, 3.4vw, 36px) 12px;
-    background: var(--chs-blue);
-    border-bottom: 4px solid var(--chs-red);
-    color: #ffffff;
-    font: 800 0.8rem/1 var(--slab);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
   }
   .sheet-body { padding: clamp(22px, 3.4vw, 36px); }
 
@@ -399,7 +372,6 @@
     background: var(--chs-red);
     border-color: var(--chs-red);
     color: #ffffff;
-    box-shadow: 0 10px 22px rgba(176, 0, 0, 0.24);
   }
   .btn-red:hover { background: var(--chs-red-hover); border-color: var(--chs-red-hover); transform: translateY(-2px); }
   .btn-blue { background: var(--chs-blue); border-color: var(--chs-blue); color: #ffffff; }
@@ -458,7 +430,7 @@
     bottom: calc(24px + env(safe-area-inset-bottom, 0px));
     z-index: 6;
     display: none;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
     text-decoration: none;
     transition: opacity .2s ease, transform .2s ease;
   }
@@ -473,10 +445,8 @@
   .nojs-note { margin-top: clamp(22px, 3vw, 30px); color: var(--sheet-dim); }
 
   @media (max-width: 640px) {
-    .sheet { border-radius: 16px; }
-    .sheet-head { gap: 10px; font-size: 0.66rem; letter-spacing: 0.06em; }
     .btn-red, .btn-blue { width: 100%; }
-    .photo-frame { border-width: 5px; max-height: 72svh; width: min(100%, calc(72svh * 3 / 4)); }
+    .photo-frame { max-height: 72svh; width: min(100%, calc(72svh * 3 / 4)); }
   }
   @media (hover: none) {
     .btn:hover { transform: none; }
@@ -490,10 +460,11 @@
 
 <main class="wrap">
   <header class="head">
-    <img class="crest" src="../campaign/christiana-logo.webp" width="243" height="200"
-         alt="Christiana High School" decoding="async">
-    <span class="kicker">A student petition</span>
-    <h1>Open the <span class="hl">yard</span></h1>
+    <div class="mark">
+      <svg viewBox="0 0 34 34" aria-hidden="true" focusable="false"><circle cx="17" cy="13" r="6" fill="#cc0000"/><path d="M4 26h26" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/></svg>
+      <span><span class="mark-name">CHRISTIANA HIGH SCHOOL</span><span class="mark-sub">A student petition</span></span>
+    </div>
+    <h1>Open the yard</h1>
     <p class="lede">This is our school yard. It has grass, trees, shade and a covered patio, and right now it stays locked and empty all day. We&rsquo;re asking the school to open it to students.</p>
     <p class="byline">Started by Ivan Dubovyi and fellow Christiana students.</p>
 
@@ -540,10 +511,6 @@
   </section>
 
   <section class="sheet" id="sign" aria-label="Sign the petition">
-    <div class="sheet-head" aria-hidden="true">
-      <span>Open the yard</span>
-      <span>Christiana High School</span>
-    </div>
     <div class="sheet-body">
       <div class="nojs">
         <p class="statement">I support opening the <strong>Christiana High School yard</strong> to students after school, during lunch and for school events.</p>

@@ -207,11 +207,11 @@
     pointer-events: none;
     z-index: 3;
   }
-  .tag-now   { right: 14px; background: var(--chs-red); color: #ffffff; }
-  .tag-after { left: 14px;  background: #ffffff; color: var(--chs-blue); }
+  .tag-now   { left: 14px;  background: var(--chs-red); color: #ffffff; }
+  .tag-after { right: 14px; background: #ffffff; color: var(--chs-blue); }
 
-  /* the opened-up yard fills from the left edge to the handle */
-  .after-layer { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+  /* the opened-up yard shows from the handle to the right edge */
+  .after-layer { clip-path: inset(0 0 0 var(--pos, 50%)); }
   .handle {
     position: absolute;
     top: 0; bottom: 0;

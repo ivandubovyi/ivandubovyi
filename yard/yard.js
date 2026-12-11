@@ -136,7 +136,9 @@
               { method: 'GET', redirect: 'follow' })
             .then((r) => r.json())
             .then((out) => {
-                if (out && out.petition) showCount(out.petition.count);
+                // only a backend that knows this petition answers with id 'yard';
+                // an older one would file the signature under the class petition
+                if (out && out.petition && out.petition.id === 'yard') showCount(out.petition.count);
                 else backendIsOlder();
             })
             .catch(() => { /* the form still works; only the number waits */ });

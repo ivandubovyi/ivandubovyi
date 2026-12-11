@@ -27,7 +27,7 @@
             frame.style.setProperty('--pos', v + '%');
             // each label shows only while its photo has room for it
             if (tagAfter) tagAfter.style.opacity = v >= 35 ? '1' : '0';
-            if (tagNow) tagNow.style.opacity = v <= 65 ? '1' : '0';
+            if (tagNow) tagNow.style.opacity = v <= 75 ? '1' : '0';
         };
         const probe = new Image();
         probe.onload = function () {

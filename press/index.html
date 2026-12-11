@@ -2838,6 +2838,12 @@
         #press .press-meta { color: #45607a; }
         #press .press-read { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-weight: 700; color: #fff; background: #0f2135; padding: 10px 20px; border-radius: 999px; }
         .press-read svg { width: 16px; height: 16px; }
+        /* outlets that republished The 74 story, as a row of logos under its card */
+        .press-also { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-top: 18px; }
+        .press-also > span { font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #45607a); }
+        .press-also a { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-md); transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s ease; }
+        .press-also a:hover, .press-also a:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .press-also img { display: block; height: 20px; width: auto; }
         .press-star { position: absolute; top: -16px; right: 34px; width: 44px; height: 44px; color: var(--gold); filter: drop-shadow(0 4px 8px rgba(0,0,0,.15)); animation: spin 9s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) { .press-page::before, .press-page::after, .press-star { animation: none; } }
@@ -2904,7 +2910,12 @@
                     <h3>15-Year-Old Ukrainian Refugee Creates Online Algebra I Course, Gains Followers</h3>
                     <p class="press-meta">By Jo Napolitano &middot; December 10, 2026</p>
                     <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-                </a></li>
+                </a>
+                <div class="press-also">
+                    <span>Also republished on</span>
+                    <a href="https://www.yahoo.com/news/us/articles/15-old-ukrainian-refugee-creates-193000911.html" target="_blank" rel="noopener"><img src="/press/logos/yahoo-news.svg" width="952" height="155" alt="Yahoo News"></a>
+                    <a href="https://www.newsbreak.com/the-74-564123/5061066122181-15-year-old-ukrainian-refugee-creates-online-algebra-i-course-gains-followers" target="_blank" rel="noopener"><img src="/press/logos/newsbreak.png" width="330" height="50" alt="NewsBreak"></a>
+                </div></li>
                 <li><div class="press-card press-video">
                     <span class="press-outlet">The 74 &middot; Video</span>
                     <h3>He Fled Ukraine. Now He&rsquo;s Working to Make Algebra Fun.</h3>

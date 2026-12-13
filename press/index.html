@@ -2851,7 +2851,23 @@
         .press-also a { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-md); transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s ease; }
         .press-also a:hover, .press-also a:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
         .press-also img { display: block; height: 20px; width: auto; }
-        .press-also .pill-text { font-weight: 700; color: #0f2135; text-decoration: none; }
+        /* podcast card: listen buttons carry the platforms' own logos */
+        .press-listen { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 18px; }
+        .press-listen > span { font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #45607a; }
+        .press-listen a { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 22px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-md); color: #0f2135; font-weight: 700; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s ease; }
+        .press-listen a:hover, .press-listen a:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .press-listen .logo-amazon { height: 26px; width: auto; display: block; }
+        .press-listen .logo-apple { width: 30px; height: 30px; border-radius: 7px; display: block; }
+        .pc-mint.press-podcast:hover { transform: rotate(0) translateY(-3px) !important; }
+        /* outlets that featured the story, shown as logos only (no links) */
+        .press-featured { margin: 56px auto 0; max-width: 860px; text-align: center; }
+        .press-featured > span { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #45607a); margin-bottom: 16px; }
+        .press-featured ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; margin: 0; padding: 0; }
+        .press-featured li { display: inline-flex; align-items: center; gap: 10px; height: 64px; padding: 0 24px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-md); color: #0f2135; }
+        .press-featured .logo-vox { width: 40px; height: 40px; border-radius: 11px; display: block; }
+        .press-featured .vox-word { font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
+        .press-featured .vox-word span { font-weight: 500; }
+        .press-featured .logo-3andb { width: 58px; height: 58px; display: block; }
         .press-star { position: absolute; top: -16px; right: 34px; width: 44px; height: 44px; color: var(--gold); filter: drop-shadow(0 4px 8px rgba(0,0,0,.15)); animation: spin 9s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) { .press-page::before, .press-page::after, .press-star { animation: none; } }
@@ -2933,28 +2949,16 @@
                     </div>
                     <a class="press-read" href="https://www.youtube.com/watch?v=Upal7Bd0qWw" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
                 </div></li>
-                <li><a class="press-card pc-mint" href="https://music.amazon.com/podcasts/9c09ef48-7c91-425c-b324-31167946dabd/episodes/361760c7-24cd-45df-8770-f1c2f6087e98/there%27s-power-in-teaching-50-the-courage-to-create-the-kindness-to-teach" target="_blank" rel="noopener">
+                <li><div class="press-card pc-mint press-podcast">
                     <span class="press-outlet">PDK International &middot; Podcast</span>
                     <h3>The Courage to Create, the Kindness to Teach</h3>
                     <p class="press-meta">There&rsquo;s Power in Teaching, episode 50, with Dr. John Hendron &middot; December 10, 2026</p>
-                    <span class="press-read">Listen on Amazon Music <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-                </a>
-                <div class="press-also">
-                    <span>Also on</span>
-                    <a class="pill-text" href="https://podcasts.apple.com/us/podcast/50-the-courage-to-create-the-kindness-to-teach/id1781091494?i=1000806825394" target="_blank" rel="noopener">Apple Podcasts</a>
+                    <div class="press-listen">
+                        <span>Listen on</span>
+                        <a href="https://music.amazon.com/podcasts/9c09ef48-7c91-425c-b324-31167946dabd/episodes/361760c7-24cd-45df-8770-f1c2f6087e98/there%27s-power-in-teaching-50-the-courage-to-create-the-kindness-to-teach" target="_blank" rel="noopener" aria-label="Listen on Amazon Music"><img class="logo-amazon" src="/press/logos/amazon-music.svg" width="410" height="82" alt="Amazon Music"></a>
+                        <a href="https://podcasts.apple.com/us/podcast/50-the-courage-to-create-the-kindness-to-teach/id1781091494?i=1000806825394" target="_blank" rel="noopener" aria-label="Listen on Apple Podcasts"><img class="logo-apple" src="/press/logos/apple-podcasts.svg" width="30" height="30" alt="">Apple Podcasts</a>
+                    </div>
                 </div></li>
-                <li><a class="press-card pc-lilac" href="https://voxstarlabs.com/pulse/episodes/2026-12-11/" target="_blank" rel="noopener">
-                    <span class="press-outlet">VoxStar Pulse</span>
-                    <h3>Student Math Platform</h3>
-                    <p class="press-meta">VoxStar Labs daily news for kids &middot; December 11, 2026</p>
-                    <span class="press-read">Read the story <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-                </a></li>
-                <li><a class="press-card pc-gold" href="https://3andb.com/ed/positive/five-ways-care-became-something-students-could-use-2026-12-11" target="_blank" rel="noopener">
-                    <span class="press-outlet">3andB</span>
-                    <h3>Five Ways Care Became Something Students Could Use</h3>
-                    <p class="press-meta">3andB blog &middot; December 11, 2026</p>
-                    <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-                </a></li>
                 <li><a class="press-card pc-accent" href="https://townsquaredelaware.com/solving-for-success-student-builds-a-bridge-between-teens-and-algebra/" target="_blank" rel="noopener">
                     <span class="press-outlet">Delaware LIVE</span>
                     <h3>Solving for Success: Student Builds a Bridge Between Teens and Algebra</h3>
@@ -2974,6 +2978,13 @@
                     <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                 </a></li>
             </ul>
+            <div class="press-featured">
+                <span>Also featured on</span>
+                <ul>
+                    <li><img class="logo-vox" src="/press/logos/voxstar.webp" width="40" height="40" alt=""><span class="vox-word">VoxStar <span>Labs</span></span></li>
+                    <li><img class="logo-3andb" src="/press/logos/3andb.png" width="50" height="50" alt="3andB"></li>
+                </ul>
+            </div>
         </div>
     </section>
 

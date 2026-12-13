@@ -2828,7 +2828,7 @@
         .press-list li:nth-child(1) .press-card { background: linear-gradient(135deg, var(--gold-soft), #fff6dc); border-radius: 36px 90px 36px 90px; transform: rotate(-1deg); }
         #press .press-list li:nth-child(1) .press-outlet { background: var(--gold-deep); }
         .press-list li:nth-child(2) .press-card { border-radius: 60px 36px 60px 36px; }
-        #press .pc-accent .press-outlet { background: var(--gold-deep); }
+        #press .pc-accent .press-outlet { background: #2563eb; }
         #press .pc-sky .press-outlet { background: var(--blue-600); }
         #press .pc-pink .press-outlet { background: #c0264b; }
         #press .pc-mint .press-outlet { background: #13795b; }
@@ -2863,7 +2863,10 @@
         .press-featured { margin: 56px auto 0; max-width: 860px; text-align: center; }
         .press-featured > span { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #45607a); margin-bottom: 16px; }
         .press-featured ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 18px; margin: 0; padding: 0; }
-        .press-featured li { display: inline-flex; align-items: center; gap: 10px; height: 64px; padding: 0 24px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-md); color: #0f2135; }
+        .press-featured li { display: flex; }
+        .press-featured a { display: inline-flex; align-items: center; gap: 10px; height: 64px; padding: 0 24px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-md); color: #0f2135; text-decoration: none; transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s ease; }
+        .press-featured a:hover, .press-featured a:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+        .press-featured .logo-wisevoter { height: 34px; width: auto; display: block; }
         .press-featured .logo-vox { width: 40px; height: 40px; border-radius: 11px; display: block; }
         .press-featured .vox-word { font-size: 1.2rem; font-weight: 800; letter-spacing: -.04em; white-space: nowrap; }
         .press-featured .vox-word span { font-weight: 500; }
@@ -2971,18 +2974,13 @@
                     <p class="press-meta">By Timothy Alexander &middot; October 13, 2026</p>
                     <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                 </a></li>
-                <li><a class="press-card pc-pink" href="https://wisevoter.com/world/us/de/newark/2026/10/13/student-expands-digital-tutoring-network" target="_blank" rel="noopener">
-                    <span class="press-outlet">Wisevoter</span>
-                    <h3>Teen Student Expanded Digital Tutoring Network</h3>
-                    <p class="press-meta">Wisevoter staff &middot; October 13, 2026</p>
-                    <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-                </a></li>
             </ul>
             <div class="press-featured">
-                <span>Also featured on</span>
+                <span>Also featured in</span>
                 <ul>
-                    <li><img class="logo-vox" src="/press/logos/voxstar.webp" width="40" height="40" alt=""><span class="vox-word">VoxStar <span>Labs</span></span></li>
-                    <li><img class="logo-3andb" src="/press/logos/3andb.png" width="50" height="50" alt="3andB"></li>
+                    <li><a href="https://wisevoter.com/" target="_blank" rel="noopener"><img class="logo-wisevoter" src="/press/logos/wisevoter.png" width="288" height="98" alt="Wisevoter"></a></li>
+                    <li><a href="https://voxstarlabs.com/" target="_blank" rel="noopener"><img class="logo-vox" src="/press/logos/voxstar.webp" width="40" height="40" alt=""><span class="vox-word">VoxStar <span>Labs</span></span></a></li>
+                    <li><a href="https://3andb.com/" target="_blank" rel="noopener"><img class="logo-3andb" src="/press/logos/3andb.png" width="58" height="58" alt="3andB"></a></li>
                 </ul>
             </div>
         </div>

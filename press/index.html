@@ -2818,15 +2818,22 @@
         #press .press-card { position: relative; display: block; color: #0f2135; text-decoration: none; padding: 32px 34px 30px; box-shadow: var(--shadow-md); transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s ease; }
         .press-list li:nth-child(1) .press-card { background: linear-gradient(135deg, var(--gold-soft), #fff6dc); border-radius: 36px 90px 36px 90px; transform: rotate(-1deg); }
         .press-list li:nth-child(2) .press-card { background: linear-gradient(135deg, var(--sky-soft), #eef8ff); border-radius: 90px 36px 90px 36px; transform: rotate(1deg); }
-        .press-list li:nth-child(3) .press-card { background: linear-gradient(135deg, var(--accent-soft), #e9f2ff); border-radius: 50px 50px 110px 50px; transform: rotate(-.6deg); }
-        .press-list li:nth-child(4) .press-card { background: linear-gradient(135deg, var(--sky-soft), #eef8ff); border-radius: 90px 36px 90px 36px; transform: rotate(.8deg); }
-        .press-list li:nth-child(5) .press-card { background: linear-gradient(135deg, #ffe3ec, #fff1f5); border-radius: 36px 90px 36px 90px; transform: rotate(-.8deg); }
+        /* cards after the top two pick their color by class, so new stories can go anywhere */
+        .press-list .pc-accent { background: linear-gradient(135deg, var(--accent-soft), #e9f2ff); border-radius: 50px 50px 110px 50px; transform: rotate(-.6deg); }
+        .press-list .pc-sky { background: linear-gradient(135deg, var(--sky-soft), #eef8ff); border-radius: 90px 36px 90px 36px; transform: rotate(.8deg); }
+        .press-list .pc-pink { background: linear-gradient(135deg, #ffe3ec, #fff1f5); border-radius: 36px 90px 36px 90px; transform: rotate(-.8deg); }
+        .press-list .pc-mint { background: linear-gradient(135deg, #d9f3e6, #effbf5); border-radius: 36px 90px 36px 90px; transform: rotate(-.8deg); }
+        .press-list .pc-lilac { background: linear-gradient(135deg, #e7e0fb, #f4f0ff); border-radius: 90px 36px 90px 36px; transform: rotate(.8deg); }
+        .press-list .pc-gold { background: linear-gradient(135deg, var(--gold-soft), #fff6dc); border-radius: 50px 50px 110px 50px; transform: rotate(.6deg); }
         .press-list li:nth-child(1) .press-card { background: linear-gradient(135deg, var(--gold-soft), #fff6dc); border-radius: 36px 90px 36px 90px; transform: rotate(-1deg); }
         #press .press-list li:nth-child(1) .press-outlet { background: var(--gold-deep); }
         .press-list li:nth-child(2) .press-card { border-radius: 60px 36px 60px 36px; }
-        #press .press-list li:nth-child(4) .press-outlet { background: var(--blue-600); }
-        #press .press-list li:nth-child(5) .press-outlet { background: #c0264b; }
-        #press .press-list li:nth-child(3) .press-outlet { background: var(--gold-deep); }
+        #press .pc-accent .press-outlet { background: var(--gold-deep); }
+        #press .pc-sky .press-outlet { background: var(--blue-600); }
+        #press .pc-pink .press-outlet { background: #c0264b; }
+        #press .pc-mint .press-outlet { background: #13795b; }
+        #press .pc-lilac .press-outlet { background: #5b3fc4; }
+        #press .pc-gold .press-outlet { background: var(--gold-deep); }
         .press-embed { position: relative; aspect-ratio: 16 / 9; margin-top: 16px; border-radius: 22px; overflow: hidden; background: #0f2135; box-shadow: var(--shadow-md); }
         .press-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
         #press .press-video .press-read { text-decoration: none; }
@@ -2844,6 +2851,7 @@
         .press-also a { display: inline-flex; align-items: center; height: 48px; padding: 0 20px; background: #fff; border-radius: 999px; box-shadow: var(--shadow-md); transition: transform .25s cubic-bezier(.3,1.6,.5,1), box-shadow .25s ease; }
         .press-also a:hover, .press-also a:focus-visible { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
         .press-also img { display: block; height: 20px; width: auto; }
+        .press-also .pill-text { font-weight: 700; color: #0f2135; text-decoration: none; }
         .press-star { position: absolute; top: -16px; right: 34px; width: 44px; height: 44px; color: var(--gold); filter: drop-shadow(0 4px 8px rgba(0,0,0,.15)); animation: spin 9s linear infinite; }
         @keyframes spin { to { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) { .press-page::before, .press-page::after, .press-star { animation: none; } }
@@ -2896,7 +2904,7 @@
             <div class="portfolio-header">
                 <span class="kicker" style="display:inline-flex;">In the news</span>
                 <h2>In the <span class="pop">press</span></h2>
-                <p>Reporters wrote about AlgeBridge and what I&rsquo;m building. Here are the stories.</p>
+                <p>Reporters, podcasts and newsletters covered AlgeBridge and what I&rsquo;m building. Here are the stories.</p>
                 <div class="press-photos">
                     <img src="/press/img/laptop.jpg" alt="Ivan smiling behind his laptop">
                     <img src="/press/img/bridge.jpg" alt="Ivan by the river at dusk with a bridge behind him" style="object-position:50% 25%">
@@ -2925,19 +2933,41 @@
                     </div>
                     <a class="press-read" href="https://www.youtube.com/watch?v=Upal7Bd0qWw" target="_blank" rel="noopener">Watch on YouTube <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
                 </div></li>
-                <li><a class="press-card" href="https://townsquaredelaware.com/solving-for-success-student-builds-a-bridge-between-teens-and-algebra/" target="_blank" rel="noopener">
+                <li><a class="press-card pc-mint" href="https://music.amazon.com/podcasts/9c09ef48-7c91-425c-b324-31167946dabd/episodes/361760c7-24cd-45df-8770-f1c2f6087e98/there%27s-power-in-teaching-50-the-courage-to-create-the-kindness-to-teach" target="_blank" rel="noopener">
+                    <span class="press-outlet">PDK International &middot; Podcast</span>
+                    <h3>The Courage to Create, the Kindness to Teach</h3>
+                    <p class="press-meta">There&rsquo;s Power in Teaching, episode 50, with Dr. John Hendron &middot; December 10, 2026</p>
+                    <span class="press-read">Listen on Amazon Music <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                </a>
+                <div class="press-also">
+                    <span>Also on</span>
+                    <a class="pill-text" href="https://podcasts.apple.com/us/podcast/50-the-courage-to-create-the-kindness-to-teach/id1781091494?i=1000806825394" target="_blank" rel="noopener">Apple Podcasts</a>
+                </div></li>
+                <li><a class="press-card pc-lilac" href="https://voxstarlabs.com/pulse/episodes/2026-12-11/" target="_blank" rel="noopener">
+                    <span class="press-outlet">VoxStar Pulse</span>
+                    <h3>Student Math Platform</h3>
+                    <p class="press-meta">VoxStar Labs daily news for kids &middot; December 11, 2026</p>
+                    <span class="press-read">Read the story <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                </a></li>
+                <li><a class="press-card pc-gold" href="https://3andb.com/ed/positive/five-ways-care-became-something-students-could-use-2026-12-11" target="_blank" rel="noopener">
+                    <span class="press-outlet">3andB</span>
+                    <h3>Five Ways Care Became Something Students Could Use</h3>
+                    <p class="press-meta">3andB blog &middot; December 11, 2026</p>
+                    <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                </a></li>
+                <li><a class="press-card pc-accent" href="https://townsquaredelaware.com/solving-for-success-student-builds-a-bridge-between-teens-and-algebra/" target="_blank" rel="noopener">
                     <span class="press-outlet">Delaware LIVE</span>
                     <h3>Solving for Success: Student Builds a Bridge Between Teens and Algebra</h3>
                     <p class="press-meta">By John Riddle &middot; October 15, 2026</p>
                     <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                 </a></li>
-                <li><a class="press-card" href="https://www.mychesco.com/a/news/regional/delaware-student-expands-free-tutoring-teen-startup-network/" target="_blank" rel="noopener">
+                <li><a class="press-card pc-sky" href="https://www.mychesco.com/a/news/regional/delaware-student-expands-free-tutoring-teen-startup-network/" target="_blank" rel="noopener">
                     <span class="press-outlet">MyChesCo</span>
                     <h3>Delaware Student Expands Free Tutoring, Teen Startup Network</h3>
                     <p class="press-meta">By Timothy Alexander &middot; October 13, 2026</p>
                     <span class="press-read">Read the article <span aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
                 </a></li>
-                <li><a class="press-card" href="https://wisevoter.com/world/us/de/newark/2026/10/13/student-expands-digital-tutoring-network" target="_blank" rel="noopener">
+                <li><a class="press-card pc-pink" href="https://wisevoter.com/world/us/de/newark/2026/10/13/student-expands-digital-tutoring-network" target="_blank" rel="noopener">
                     <span class="press-outlet">Wisevoter</span>
                     <h3>Teen Student Expanded Digital Tutoring Network</h3>
                     <p class="press-meta">Wisevoter staff &middot; October 13, 2026</p>

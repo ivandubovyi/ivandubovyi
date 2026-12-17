@@ -2899,6 +2899,51 @@
                 border-left: 1.5px solid rgba(255, 255, 255, 0.45);
             }
         }
+
+        /* calmer hero (Dec 17): the name in the site's own Inter instead of the
+           varsity slab, the credential as one plain line under a short rule,
+           a straight photo card and a quieter Viking */
+        #home.campaign {
+            background: linear-gradient(180deg, #0052ab 0%, #00489a 100%);
+        }
+        #home.campaign .campaign-name {
+            font: 700 clamp(3.3rem, min(16.5vw, 17vh), 6.75rem)/0.94 'Inter', system-ui, sans-serif;
+            letter-spacing: -0.045em;
+            text-transform: none;
+        }
+        .cac-credential {
+            display: block;
+            max-width: 32rem;
+            margin-top: 1.15rem;
+            font: 600 clamp(1.05rem, 4.3vw, 1.35rem)/1.35 'Inter', system-ui, sans-serif;
+            letter-spacing: -0.01em;
+            color: #ffffff;
+        }
+        .cac-credential::before {
+            content: '';
+            display: block;
+            width: 44px;
+            height: 3px;
+            margin-bottom: 0.9rem;
+            border-radius: 2px;
+            background: var(--chs-red);
+        }
+        #home.campaign .campaign-lede strong { font-weight: 700; color: #ffffff; }
+        #home.campaign .campaign-viking,
+        #home.campaign .campaign-viking-phone { opacity: 0.45; }
+        #home.campaign .campaign-card {
+            padding: calc(var(--photo-h) * 0.012);
+            border-radius: 16px;
+            transform: none;
+            box-shadow: 0 24px 50px rgba(0, 20, 60, 0.35);
+            animation-name: cacCardIn;
+        }
+        #home.campaign .campaign-card img { border-radius: 10px; }
+        @keyframes cacCardIn { from { transform: translateY(24px); } }
+        @media (min-width: 641px) {
+            #home.campaign .campaign-name { font-size: clamp(4rem, min(9.5vw, 13vh), 7.5rem); }
+            .cac-credential { max-width: 40rem; }
+        }
     </style>
 </head>
 <body>
@@ -2951,23 +2996,12 @@
                          alt="Christiana High School" decoding="async">
                 </div>
                 <h1 class="campaign-title" id="campaignTitle">
-                    <span class="campaign-vote">Winner</span>
                     <span class="campaign-name"><span>Ivan</span> <span>Dubovyi</span></span>
-                    <span class="campaign-office">
-                        <svg class="campaign-check" viewBox="0 0 56 48" aria-hidden="true" focusable="false">
-                            <rect class="box" x="2" y="12" width="34" height="34" rx="4"/>
-                            <path class="tick-edge" d="M9 29 19 39 50 6"/>
-                            <path class="tick" d="M9 29 19 39 50 6"/>
-                        </svg>
-                        <span class="campaign-office-text">
-                            <span class="campaign-role"><span>2026 Congressional</span> <span>App Challenge</span></span>
-                            <span class="campaign-class">Delaware</span>
-                        </span>
-                    </span>
+                    <span class="cac-credential">Winner, 2026 Congressional App Challenge, Delaware</span>
                 </h1>
             </div>
 
-            <p class="campaign-lede">My app <strong class="campaign-spirit">Algebridge</strong> won the 2026 Congressional App Challenge for Delaware. Here is what I build, where I come from and what keeps me busy.</p>
+            <p class="campaign-lede">My app <strong>Algebridge</strong> won the 2026 Congressional App Challenge for Delaware. Here is what I build, where I come from and what keeps me busy.</p>
 
             <div class="campaign-actions">
                 <a href="https://learn.algebridge.org" class="pill campaign-pill-red" target="_blank" rel="noopener">Try Algebridge <span class="pill-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8.5 7H17v8.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
@@ -2978,8 +3012,8 @@
             <div class="campaign-photo">
                 <!-- on phones the Viking stands here, behind the photos -->
                 <svg class="campaign-viking-phone" viewBox="0 0 980 1104" aria-hidden="true" focusable="false"><use href="#viking-shape"/></svg>
-                <img class="campaign-standing" src="campaign/ivan-420.webp"
-                     srcset="campaign/ivan-420.webp 420w, campaign/ivan-620.webp 620w, campaign/ivan-829.webp 829w"
+                <img class="campaign-standing" src="campaign/ivan-clean-420.webp"
+                     srcset="campaign/ivan-clean-420.webp 420w, campaign/ivan-clean-620.webp 620w, campaign/ivan-clean-829.webp 829w"
                      sizes="(max-width: 640px) 330px, (max-width: 1100px) 37vw, 470px"
                      width="829" height="1528" alt="Ivan Dubovyi" fetchpriority="high">
                 <figure class="campaign-card">

@@ -2859,6 +2859,16 @@
         .press-listen .logo-amazon { height: 26px; width: auto; display: block; }
         .press-listen .logo-apple { width: 30px; height: 30px; border-radius: 7px; display: block; }
         .pc-mint.press-podcast:hover { transform: rotate(0) translateY(-3px) !important; }
+        /* award banner above the stories: Congressional App Challenge, Dec 2026 */
+        .press-award { position: relative; display: flex; align-items: center; gap: 26px; max-width: 860px; margin: 48px auto 0; padding: 30px 34px; color: #fff; background: linear-gradient(150deg, #0f2d66, #0b2454 60%, #081b40); border-radius: 40px 90px 40px 90px; box-shadow: var(--shadow-lg); overflow: hidden; transform: rotate(-.6deg); }
+        .press-award::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: linear-gradient(#fff 0 4px, #c8102e 4px 100%); }
+        .press-award-medal { flex: 0 0 auto; display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%; background: #f5c542; box-shadow: 0 0 0 6px rgba(245,197,66,.25), 0 12px 26px rgba(0,0,0,.3); }
+        .press-award-medal svg { width: 52px; height: 52px; color: #0b2454; }
+        .press-award-tag { display: inline-block; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: #c8102e; padding: 6px 14px; border-radius: 999px; }
+        #press .press-award h3 { font-family: var(--font-head); font-size: clamp(1.3rem, 2.8vw, 1.75rem); line-height: 1.25; margin: 12px 0 8px; color: #fff; }
+        #press .press-award p { margin: 0; color: rgba(255,255,255,.85); }
+        #press .press-award a { color: #f5c542; font-weight: 700; }
+        @media (max-width: 640px) { .press-award { flex-direction: column; align-items: flex-start; gap: 18px; padding: 28px 24px 34px; border-radius: 32px 60px 32px 60px; } .press-award-medal { width: 72px; height: 72px; } .press-award-medal svg { width: 40px; height: 40px; } }
         /* outlets that featured the story, shown as logos only (no links) */
         .press-featured { margin: 56px auto 0; max-width: 860px; text-align: center; }
         .press-featured > span { display: block; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted, #45607a); margin-bottom: 16px; }
@@ -2930,6 +2940,14 @@
                     <img src="/press/img/laptop.jpg" alt="Ivan smiling behind his laptop">
                     <img src="/press/img/bridge.jpg" alt="Ivan by the river at dusk with a bridge behind him" style="object-position:50% 25%">
                     <img src="/press/img/cursor.jpg" alt="Ivan at a Cursor event with a name tag" style="object-position:20% 15%">
+                </div>
+            </div>
+            <div class="press-award">
+                <span class="press-award-medal" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg></span>
+                <div>
+                    <span class="press-award-tag">Award</span>
+                    <h3>Winner, 2026 Congressional App Challenge, Delaware</h3>
+                    <p>Algebridge won the 2026 Congressional App Challenge for Delaware&rsquo;s district, the House of Representatives&rsquo; coding competition for students, hosted in Delaware by Rep. Sarah McBride&rsquo;s office. <a href="https://learn.algebridge.org" target="_blank" rel="noopener">Try Algebridge</a></p>
                 </div>
             </div>
             <ul class="press-list">

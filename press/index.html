@@ -43,11 +43,11 @@
     <script>
     (function () {
         try {
-            var saved = localStorage.getItem('theme');
-            if (saved === 'light' || saved === 'dark') {
-                document.documentElement.setAttribute('data-theme', saved);
-            }
-        } catch (e) { /* private mode: fall back to the OS preference */ }
+            // light for everyone unless they pick dark with the toggle; the key
+            // changed from 'theme' on Dec 17 2026 so older saved choices reset
+            var saved = localStorage.getItem('theme-v2');
+            document.documentElement.setAttribute('data-theme', saved === 'dark' ? 'dark' : 'light');
+        } catch (e) { document.documentElement.setAttribute('data-theme', 'light'); }
     })();
     </script>
 
@@ -2913,7 +2913,7 @@
                 </ul>
             </div>
             <div class="nav-actions">
-                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
                     <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                         <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>
                         <path d="M12 2.4v2.3M12 19.3v2.3M4.2 12H1.9M22.1 12h-2.3M5.8 5.8 4.2 4.2M19.8 19.8l-1.6-1.6M18.2 5.8l1.6-1.6M4.2 19.8l1.6-1.6"
@@ -3017,9 +3017,8 @@
     const themeBtn = document.getElementById('themeToggle');
     if (themeBtn) {
         const root = document.documentElement;
-        // the reference site ships dark and ignores the OS setting, so this
-        // does the same: dark unless the visitor has chosen light before
-        const current = () => root.getAttribute('data-theme') || 'dark';
+        // light by default, whatever the OS says; dark only after the toggle
+        const current = () => root.getAttribute('data-theme') || 'light';
 
         const label = () => {
             themeBtn.setAttribute('aria-label',
@@ -3030,7 +3029,7 @@
         themeBtn.addEventListener('click', () => {
             const next = current() === 'dark' ? 'light' : 'dark';
             root.setAttribute('data-theme', next);
-            try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+            try { localStorage.setItem('theme-v2', next); } catch (e) { /* private mode */ }
             label();
         });
     }
